@@ -9,6 +9,7 @@ from django.db.models import Sum
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.response import Response
 from django.db.models.functions import ExtractMonth
+from rest_framework.parsers import MultiPartParser, FormParser
 
 
 
@@ -17,6 +18,11 @@ def index(request):
   return HttpResponse("Hello World")
 
 class ExpenseViewSet(ModelViewSet):
+
+    parser_classes = [
+    MultiPartParser,
+    FormParser
+]
 
     permission_classes = [IsAuthenticated]
 
