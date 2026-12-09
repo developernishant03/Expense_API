@@ -18,7 +18,8 @@ class Expense(models.Model):
     def __str__(self):
         return self.title
 
-
+#OneToOneField = 1 user 1 profile
+#CASCADE = user delete all data delete
 class Profile(models.Model):
     user = models.OneToOneField(
         User,
