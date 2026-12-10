@@ -20,7 +20,7 @@ router.register(
 
 urlpatterns = [
 
-        path('', views.index),
+        path('', views.login_page, name='login'),
         path('api/',  include(router.urls)),
         path('api/token/', TokenObtainPairView.as_view()),
         path('api/token/refresh/', TokenRefreshView.as_view()),
