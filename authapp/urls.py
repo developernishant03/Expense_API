@@ -27,6 +27,11 @@ urlpatterns = [
         path('api/summary/', views.expense_summary, name='expense-summary'),
         path('api/category-summary/', views.category_summary),
         path('api/monthly-summary/', views.monthly_summary),
+        path('login/', views.login_page, name='login'),
+        path('dashboard/', views.dashboard_page, name='dashboard'),
+        path('expenses/', views.expense_page, name='expenses'),
+        path('add-expense/', views.add_expense_page, name='add-expense'),
+        path('edit-expense/<int:pk>/', views.edit_expense_page,name='edit-expense'),
 
 
 ]

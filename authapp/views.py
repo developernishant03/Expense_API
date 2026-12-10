@@ -9,7 +9,8 @@ from django.db.models import Sum
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.response import Response
 from django.db.models.functions import ExtractMonth
-from rest_framework.parsers import MultiPartParser, FormParser
+from rest_framework.parsers import MultiPartParser, FormParser, JSONParser
+from django.shortcuts import render
 
 
 
@@ -20,6 +21,7 @@ def index(request):
 class ExpenseViewSet(ModelViewSet):
 
     parser_classes = [
+    JSONParser,    
     MultiPartParser,
     FormParser
 ]
@@ -124,3 +126,25 @@ def monthly_summary(request):
     ).order_by('month')
 
     return Response(data)
+
+
+def login_page(request):
+    return render(
+        request,
+        'login.html'
+    )
+
+def dashboard_page(request):
+    return render(
+        request,
+        'dashboard.html'
+    )
+
+def expense_page(request):
+    return render(request, 'expenses.html')
+
+def add_expense_page(request):
+    return render(request, 'add_expense.html')
+
+def edit_expense_page(request, pk):
+    return render(request, 'edit_expense.html',{'expense_id': pk})
