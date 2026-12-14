@@ -36,52 +36,75 @@ async function loadExpense() {
 
     document.getElementById("expense_date").value =
         expense.expense_date;
+
+        
 }
 
 async function updateExpense() {
+
+    const formData = new FormData();
+
+    formData.append(
+        "title",
+        document.getElementById("title").value
+    );
+
+    formData.append(
+        "amount",
+        document.getElementById("amount").value
+    );
+
+    formData.append(
+        "category",
+        document.getElementById("category").value
+    );
+
+    formData.append(
+        "description",
+        document.getElementById("description").value
+    );
+
+    formData.append(
+        "expense_date",
+        document.getElementById("expense_date").value
+    );
+
+    const receipt =
+        document.getElementById("receipt").files[0];
+
+
+    formData.append(
+        "receipt",
+        receipt
+    );
 
     const response =
         await fetch(
             `/api/expenses/${expenseId}/`,
             {
-                method: "PUT",
+                method: "PATCH",
 
                 headers: {
-                    "Content-Type":
-                        "application/json",
-
-                    Authorization:
+                    "Authorization":
                         `Bearer ${token}`
                 },
 
-                body: JSON.stringify({
-                    title:
-                        document.getElementById("title").value,
-
-                    amount:
-                        document.getElementById("amount").value,
-
-                    category:
-                        document.getElementById("category").value,
-
-                    description:
-                        document.getElementById("description").value,
-
-                    expense_date:
-                        document.getElementById("expense_date").value,
-                })
+                body: formData
             }
         );
 
+    const data =
+        await response.json();
+
+
     if (response.ok) {
 
-        alert(
-            "Expense Updated"
-        );
+        alert("Expense Updated");
 
         window.location.href =
             "/expenses/";
     }
 }
+
 
 loadExpense();
