@@ -9,20 +9,43 @@ if (!token) {
 
 async function addExpense() {
 
-    const title =
-        document.getElementById("title").value;
+    const formData = new FormData();
 
-    const amount =
-        document.getElementById("amount").value;
+    formData.append(
+        "title",
+        document.getElementById("title").value
+    );
 
-    const category =
-        document.getElementById("category").value;
+    formData.append(
+        "amount",
+        document.getElementById("amount").value
+    );
 
-    const description =
-        document.getElementById("description").value;
+    formData.append(
+        "category",
+        document.getElementById("category").value
+    );
 
-    const expense_date =
-        document.getElementById("expense_date").value;
+    formData.append(
+        "description",
+        document.getElementById("description").value
+    );
+
+    formData.append(
+        "expense_date",
+        document.getElementById("expense_date").value
+    );
+
+    const receipt =
+        document.getElementById("receipt").files[0];
+
+    if (receipt) {
+
+        formData.append(
+            "receipt",
+            receipt
+        );
+    }
 
     const response =
         await fetch(
@@ -31,17 +54,11 @@ async function addExpense() {
                 method: "POST",
 
                 headers: {
-    "Content-Type": "application/json",
-    "Authorization": `Bearer ${token}`
-},
+                    "Authorization":
+                        `Bearer ${token}`
+                },
 
-                body: JSON.stringify({
-                    title,
-                    amount,
-                    category,
-                    description,
-                    expense_date
-                })
+                body: formData
             }
         );
 
@@ -51,5 +68,14 @@ async function addExpense() {
 
         window.location.href =
             "/expenses/";
+    }
+    else {
+
+        const error =
+            await response.json();
+
+        console.log(error);
+
+        alert("Error adding expense");
     }
 }

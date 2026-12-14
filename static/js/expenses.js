@@ -34,6 +34,22 @@ async function loadExpenses(search = "", ordering = "", category = "") {
                 <td>${expense.expense_date}</td>
                 <td>
 
+${expense.receipt ?
+
+`<a
+    href="${expense.receipt}"
+    target="_blank"
+>
+    View Receipt
+</a>`
+
+:
+
+'No Receipt'}
+
+</td>
+                <td>
+
     <a
         href="/edit-expense/${expense.id}/"
         class="btn btn-warning btn-sm"
