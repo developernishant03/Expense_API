@@ -49,21 +49,21 @@ ${expense.receipt ?
 
 </td>
                 <td>
+    <div class="d-flex gap-2">
+        <a
+            href="/edit-expense/${expense.id}/"
+            class="btn btn-warning btn-sm"
+        >
+            Edit
+        </a>
 
-    <a
-        href="/edit-expense/${expense.id}/"
-        class="btn btn-warning btn-sm"
-    >
-        Edit
-    </a>
-
-    <button
-        class="btn btn-danger btn-sm"
-        onclick="deleteExpense(${expense.id})"
-    >
-        Delete
-    </button>
-
+        <button
+            class="btn btn-danger btn-sm"
+            onclick="deleteExpense(${expense.id})"
+        >
+            Delete
+        </button>
+    </div>
 </td>
             </tr>
         `;

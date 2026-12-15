@@ -31,3 +31,81 @@ function logout() {
 }
 
 loadSummary();
+
+async function loadCategorySummary() {
+
+    const response =
+        await fetch(
+            "/api/category-summary/",
+            {
+                headers: {
+                    Authorization:
+                        `Bearer ${token}`
+                }
+            }
+        );
+
+    const data =
+        await response.json();
+
+    console.log("Category Data:", data);
+    let html = "";
+
+    data.forEach(item => {
+
+        html += `
+            <p>
+                <strong>
+                    ${item.category}
+                </strong>
+
+                : ₹${item.total}
+            </p>
+        `;
+    });
+
+    document.getElementById(
+        "categorySummary"
+    ).innerHTML = html;
+}
+
+
+async function loadMonthlySummary() {
+
+    const response =
+        await fetch(
+            "/api/monthly-summary/",
+            {
+                headers: {
+                    Authorization:
+                        `Bearer ${token}`
+                }
+            }
+        );
+
+    const data =
+        await response.json();
+    
+        console.log("Monthly Data:", data);
+    let html = "";
+
+    data.forEach(item => {
+
+        html += `
+            <p>
+
+                Month ${item.month}
+
+                : ₹${item.total}
+
+            </p>
+        `;
+    });
+
+    document.getElementById(
+        "monthlySummary"
+    ).innerHTML = html;
+}
+loadSummary();
+loadCategorySummary();
+loadMonthlySummary();
