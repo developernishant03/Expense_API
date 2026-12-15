@@ -1,0 +1,41 @@
+async function registerUser() {
+
+    const username =
+        document.getElementById('username').value;
+
+    const email =
+        document.getElementById('email').value;
+
+    const password =
+        document.getElementById('password').value;
+
+    const response =
+        await fetch(
+            '/api/register/',
+            {
+                method: 'POST',
+
+                headers: {
+                    'Content-Type':
+                        'application/json'
+                },
+
+                body: JSON.stringify({
+                    username,
+                    email,
+                    password
+                })
+            }
+        );
+
+    const data =
+        await response.json();
+
+    alert(data.message || data.error);
+
+    if (response.ok) {
+
+        window.location.href =
+            '/login/';
+    }
+}

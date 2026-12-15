@@ -11,6 +11,8 @@ from rest_framework.response import Response
 from django.db.models.functions import ExtractMonth
 from rest_framework.parsers import MultiPartParser, FormParser, JSONParser
 from django.shortcuts import render
+from django.contrib.auth.models import User
+from rest_framework import status
 
 
 
@@ -64,6 +66,40 @@ class ExpenseViewSet(ModelViewSet):
     
     def perform_create(self, serializer):
         serializer.save(user=self.request.user)
+
+#Registration
+
+@api_view(['POST'])
+def register_user(request):
+
+    username = request.data.get('username')
+    email = request.data.get('email')
+    password = request.data.get('password')
+
+    if User.objects.filter(
+        username=username
+    ).exists():
+
+        return Response(
+            {
+                'error':
+                'Username already exists'
+            },
+            status=status.HTTP_400_BAD_REQUEST
+        )
+
+    User.objects.create_user(
+        username=username,
+        email=email,
+        password=password
+    )
+
+    return Response(
+        {
+            'message':
+            'User registered successfully'
+        }
+    )
     
 #Expense Summary
 @api_view(['GET'])
@@ -148,3 +184,9 @@ def add_expense_page(request):
 
 def edit_expense_page(request, pk):
     return render(request, 'edit_expense.html',{'expense_id': pk})
+
+def register_page(request):
+    return render(
+        request,
+        'register.html'
+    )

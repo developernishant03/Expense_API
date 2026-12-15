@@ -32,6 +32,8 @@ urlpatterns = [
         path('expenses/', views.expense_page, name='expenses'),
         path('add-expense/', views.add_expense_page, name='add-expense'),
         path('edit-expense/<int:pk>/', views.edit_expense_page,name='edit-expense'),
+        path('api/register/', views.register_user, name='register'),
+        path('register/', views.register_page,name='register'),
 
 
 ]
