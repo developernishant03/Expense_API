@@ -43,7 +43,7 @@ Add/Edit Expense form
 
 ## Live URL
 
-**Dashboard:** https://expense-api-kj8d.onrender.com/dashboard/
+**Expense:** https://expense-api-kj8d.onrender.com/
 
 ## Installation Steps
 
